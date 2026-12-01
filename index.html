@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathClick Tutoring · Math tutor in Sudbury, Grades 9–11</title>
+<meta name="description" content="1-on-1 math tutoring for Grades 9 to 11 in Greater Sudbury. Online $25/hr, in person $35/hr. First 30 minutes free.">
+<meta property="og:title" content="MathClick Tutoring · Sudbury math tutor">
+<meta property="og:description" content="1-on-1 math tutoring for Grades 9–11. Online $25/hr, in person $35/hr. First 30 minutes free.">
+<meta name="theme-color" content="#0F2140">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2140; --navy-2:#1A3159; --yellow:#FFC93C; --yellow-soft:#FFF1C7;
+    --cream:#F3F6FB; --paper:#FFFFFF; --ink:#0F2140; --muted:#46546E; --line:#DCE3EF;
+    --on-navy-muted:#C3CEE2;
+    --display:'Bricolage Grotesque', 'Schibsted Grotesk', sans-serif;
+    --body:'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+    --radius:22px; --wrap:1120px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0; background:var(--cream); color:var(--ink); font:400 17px/1.6 var(--body); -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--yellow); color:var(--navy)}
+  a{color:inherit; text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px}
+  .light :focus-visible, .light:focus-visible{outline-color:var(--navy)}
+  img,svg{display:block}
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 22px}
+  h1,h2,h3{font-family:var(--display); line-height:1.02; margin:0; text-wrap:balance; letter-spacing:-0.02em}
+  h2{font-size:clamp(34px, 5.2vw, 56px); font-weight:800}
+  p{margin:0}
+  .skip{position:absolute; left:-999px; top:8px; background:var(--yellow); color:var(--navy); padding:10px 16px; border-radius:10px; font-weight:700; z-index:10}
+  .skip:focus{left:8px}
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 26px; border-radius:999px; font:700 17px/1 var(--body); text-decoration:none; border:2px solid transparent; cursor:pointer; transition:transform .25s var(--ease), background-color .2s, box-shadow .25s var(--ease)}
+  .btn svg{width:20px; height:20px; transition:transform .25s var(--ease)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-yellow{background:var(--yellow); color:var(--navy); box-shadow:0 4px 10px -4px rgba(5,12,28,.45)}
+  .btn-yellow:hover{transform:translateY(-2px); box-shadow:0 10px 20px -8px rgba(5,12,28,.5)}
+  .btn-ghost{border-color:rgba(255,255,255,.4); color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-navy{background:var(--navy); color:#fff}
+  .btn-navy:hover{background:var(--navy-2); transform:translateY(-2px)}
+  .btn[disabled]{opacity:.6; cursor:progress; transform:none}
+
+  /* Header + hero */
+  .top{background:var(--navy); color:#fff; position:relative; overflow:hidden;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:44px 44px}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:20px; padding-bottom:20px; position:relative; z-index:2}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font:800 26px/1 var(--display); letter-spacing:-0.02em}
+  .brand svg{width:34px; height:34px}
+  .brand .wm{font-weight:800}
+  .brand .wm span{color:var(--yellow)}
+  .nav-links{display:flex; align-items:center; gap:26px; font-weight:600; font-size:16px}
+  .nav-links a:not(.btn){text-decoration:none; color:var(--on-navy-muted)}
+  .nav-links a:not(.btn):hover{color:#fff}
+  .nav .btn{min-height:44px; padding:0 20px; font-size:15px; white-space:nowrap}
+  .nav .short{display:none}
+  @media (max-width:480px){.nav .long{display:none}.nav .short{display:inline}}
+  @media (max-width:760px){.nav-links .hide-sm{display:none}}
+
+  .hero{position:relative; z-index:2; display:grid; grid-template-columns:1fr; gap:36px; padding-top:44px; padding-bottom:84px}
+  @media (min-width:900px){.hero{grid-template-columns:1.25fr .9fr; align-items:center; padding-top:64px; padding-bottom:110px}}
+  .hero h1{font-size:clamp(52px, 9.4vw, 96px); font-weight:800; letter-spacing:-0.035em; line-height:.94}
+  .hero h1 mark{background:var(--yellow); color:var(--navy); padding:0 .14em .06em; border-radius:.16em; display:inline-block; transform:rotate(-2deg); margin-top:.1em}
+  .hero .lede{margin-top:24px; font-size:clamp(18px, 2.2vw, 21px); color:#DCE4F2; max-width:34ch; line-height:1.5}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+  .hero-note{margin-top:18px; font-size:15px; color:var(--on-navy-muted); display:flex; align-items:center; gap:8px}
+  .hero-note svg{width:18px; height:18px; flex-shrink:0}
+
+  .graph{width:100%; max-width:440px; justify-self:center; aspect-ratio:1/0.86}
+  .graph .curve{stroke-dasharray:640; stroke-dashoffset:640; animation:draw 1.6s .25s var(--ease) forwards}
+  .graph .dot{opacity:0; transform-origin:center; transform-box:fill-box; animation:pop .5s 1.55s var(--ease) forwards}
+  .graph .tag{opacity:0; animation:fade .6s 1.8s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0; transform:scale(.3)} to{opacity:1; transform:scale(1)}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.graph .curve{animation:none; stroke-dashoffset:0}.graph .dot,.graph .tag{animation:none; opacity:1}}
+  @media (max-width:899px){.graph{max-width:280px; justify-self:start; margin-top:-8px}}
+
+  /* Sections */
+  section{padding:88px 0}
+  @media (min-width:900px){section{padding:120px 0}}
+  .sec-head{display:grid; gap:16px; margin-bottom:44px; max-width:680px}
+  .sec-head p{color:var(--muted); font-size:19px; max-width:56ch}
+
+  /* Grades */
+  .grades{border-top:2px solid var(--navy)}
+  .grade{display:grid; grid-template-columns:96px 1fr; gap:8px 24px; padding:28px 0; border-bottom:1px solid var(--line); align-items:start}
+  @media (min-width:900px){.grade{grid-template-columns:160px 300px 1fr; align-items:baseline; padding:34px 0}}
+  .grade-num{font:800 72px/0.85 var(--display); letter-spacing:-0.04em}
+  @media (min-width:900px){.grade-num{font-size:104px}}
+  .grade h3{font-size:28px; font-weight:800}
+  .grade-topics{grid-column:2; color:var(--muted); font-size:17px}
+  @media (min-width:900px){.grade-topics{grid-column:auto; font-size:18px}}
+  .help-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px}
+  .help-list li{list-style:none; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:10px 18px; font-weight:600; font-size:16px}
+  .help-list{padding:0}
+
+  /* About */
+  .about{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .about-grid{display:grid; gap:44px}
+  @media (min-width:900px){.about-grid{grid-template-columns:1fr 1fr; gap:80px; align-items:start}}
+  .about-copy p{font-size:20px; line-height:1.6; color:var(--ink); max-width:38ch}
+  .about-copy p + p{margin-top:18px; color:var(--muted); font-size:18px}
+  .why{display:grid; gap:0; padding:0; margin:0}
+  .why li{list-style:none; display:grid; grid-template-columns:36px 1fr; gap:16px; padding:22px 0; border-bottom:1px solid var(--line)}
+  .why li:first-child{padding-top:0}
+  .why svg{width:30px; height:30px; color:var(--navy)}
+  .why strong{display:block; font:800 22px/1.2 var(--display); letter-spacing:-0.01em}
+  .why span{color:var(--muted); font-size:16px}
+
+  /* Prices */
+  .prices{display:grid; gap:18px}
+  @media (min-width:760px){.prices{grid-template-columns:1fr 1fr}}
+  .price{border-radius:var(--radius); padding:32px; display:flex; flex-direction:column; gap:10px}
+  .price-online{background:var(--yellow); color:var(--navy)}
+  .price-person{background:var(--navy); color:#fff}
+  .price-label{font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px}
+  .price-amt{font:800 clamp(64px, 9vw, 88px)/1 var(--display); letter-spacing:-0.04em; font-variant-numeric:tabular-nums}
+  .price-amt small{font:600 24px/1 var(--body); letter-spacing:0; margin-left:4px}
+  .price p{font-size:17px; max-width:36ch}
+  .price-person p{color:var(--on-navy-muted)}
+  .free{margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; background:var(--paper); border:2px dashed var(--navy); border-radius:var(--radius); padding:24px 28px}
+  .free strong{font:800 clamp(24px, 3.4vw, 32px)/1.1 var(--display); letter-spacing:-0.02em}
+  .free p{color:var(--muted); margin-top:4px}
+
+  /* Steps */
+  .steps{display:grid; gap:28px; padding:0; margin:0; counter-reset:s}
+  @media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr); gap:40px}}
+  .steps li{list-style:none; counter-increment:s; display:grid; gap:10px; padding-top:20px; border-top:2px solid var(--navy)}
+  .steps li::before{content:counter(s); font:800 44px/1 var(--display); color:var(--navy); width:62px; height:62px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; margin-bottom:6px}
+  .steps h3{font-size:26px; font-weight:800}
+  .steps p{color:var(--muted)}
+
+  /* Book */
+  .book{background:var(--navy); color:#fff;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:44px 44px}
+  .book .sec-head p{color:var(--on-navy-muted)}
+  .book-grid{display:grid; gap:40px}
+  @media (min-width:900px){.book-grid{grid-template-columns:.85fr 1.15fr; gap:64px; align-items:start}}
+  .direct{display:grid; gap:12px}
+  .direct a{display:flex; align-items:center; gap:16px; padding:18px 20px; border-radius:18px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); text-decoration:none; transition:background-color .2s, transform .25s var(--ease)}
+  .direct a:hover{background:rgba(255,255,255,.11); transform:translateY(-2px)}
+  .direct .ic{width:46px; height:46px; border-radius:14px; background:var(--yellow); color:var(--navy); display:grid; place-items:center; flex-shrink:0}
+  .direct .ic svg{width:22px; height:22px}
+  .direct small{display:block; color:var(--on-navy-muted); font-size:14px; font-weight:500}
+  .direct b{font-size:17px; overflow-wrap:anywhere}
+  .direct-note{color:var(--on-navy-muted); font-size:15px; margin-top:8px}
+
+  form.light{background:var(--paper); color:var(--ink); border-radius:26px; padding:28px; display:grid; gap:18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  @media (min-width:600px){form.light{padding:36px; grid-template-columns:1fr 1fr}}
+  .field{display:grid; gap:7px}
+  .field.full{grid-column:1/-1}
+  .field label, .field legend{font-weight:600; font-size:15px}
+  .field .hint{font-weight:400; color:var(--muted)}
+  input, select, textarea{font:500 16px/1.4 var(--body); color:var(--ink); background:var(--cream); border:1.5px solid #C3CCDD; border-radius:12px; padding:13px 14px; width:100%; min-height:50px; transition:border-color .2s, box-shadow .2s; caret-color:var(--navy)}
+  textarea{min-height:110px; resize:vertical}
+  input:hover, select:hover, textarea:hover{border-color:#8E9AB3}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--navy); box-shadow:0 0 0 4px rgba(255,201,60,.55)}
+  input[aria-invalid="true"]{border-color:#B42318}
+  .err{color:#B42318; font-size:14px; font-weight:600; display:none}
+  .err.show{display:block}
+  fieldset{border:0; margin:0; padding:0; display:grid; gap:8px}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .seg label{position:relative}
+  .seg input{position:absolute; opacity:0; width:1px; height:1px; min-height:0}
+  .seg span{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1.2; min-height:50px; border:1.5px solid #C3CCDD; border-radius:12px; background:var(--cream); font-weight:600; cursor:pointer; text-align:center; padding:6px 8px; transition:background-color .2s, border-color .2s}
+  .seg input:checked + span{background:var(--navy); border-color:var(--navy); color:#fff}
+  .seg input:focus-visible + span{outline:3px solid var(--navy); outline-offset:2px}
+  .seg small{font-weight:500; opacity:.8; font-size:13px}
+  .form-foot{grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
+  .status{font-size:15px; font-weight:600}
+  .status.ok{color:#0B6B3A}
+  .status.bad{color:#B42318}
+
+  /* FAQ */
+  .faq{max-width:780px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; font:800 22px/1.25 var(--display); letter-spacing:-0.01em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{width:24px; height:24px; flex-shrink:0; transition:transform .3s var(--ease)}
+  .faq details[open] summary svg{transform:rotate(45deg)}
+  .faq details p{padding:0 0 22px; color:var(--muted); max-width:62ch}
+
+  footer{padding:40px 0 56px; border-top:1px solid var(--line); color:var(--muted); font-size:15px}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
+  footer .brand{font-size:20px; color:var(--ink)}
+  footer .brand .wm span{color:var(--navy); background:var(--yellow); padding:0 4px; border-radius:4px}
+
+  /* Mobile sticky book bar */
+  .sticky{position:fixed; left:12px; right:12px; bottom:12px; z-index:20; display:none}
+  .sticky .btn{width:100%; box-shadow:0 12px 30px -8px rgba(15,33,64,.5)}
+  @media (max-width:759px){.sticky.on{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<!--
+  ====== EDIT YOUR CONTACT INFO HERE ======
+  Change these three lines, save, and redeploy on Vercel.
+  - email: your tutoring email
+  - phone: the number parents can text or call (leave "" to hide it)
+  - formEndpoint: optional. Make a free form at formspree.io and paste its URL
+    (like "https://formspree.io/f/abcd1234") so form messages land in your inbox
+    without opening the parent's email app. Leave "" to use email instead.
+-->
+<script>
+  window.MATHCLICK = {
+    email: "dhirhpatel@gmail.com",
+    phone: "(705) 507-5569",
+    formEndpoint: ""
+  };
+</script>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="MathClick Tutoring, home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9l5 12 1.8-5.2L21 14 9 9z"/><path d="M7.2 2.2 8 5.1"/><path d="M5.1 8 2.2 7.2"/><path d="M14 4.1 12 6"/><path d="M6 12l-1.9 2"/></svg>
+      <b class="wm">Math<span>Click</span></b>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="#grades">What I teach</a>
+      <a class="hide-sm" href="#prices">Prices</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-yellow" href="#book"><span class="long">Book a session</span><span class="short">Book</span></a>
+    </nav>
+  </div>
+
+  <div class="wrap hero">
+    <div>
+      <h1>Math help that actually <mark>clicks.</mark></h1>
+      <p class="lede">1-on-1 math tutoring for Grades 9 to 11 in Sudbury. Homework help, catching up, and test &amp; exam prep, online or in person.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-yellow" href="#book">Book a free 30 minutes
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+      <p class="hero-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFC93C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Serving Greater Sudbury, Ontario
+      </p>
+    </div>
+
+    <svg class="graph" viewBox="0 0 440 380" fill="none" aria-hidden="true">
+      <line x1="40" y1="330" x2="420" y2="330" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+      <line x1="70" y1="356" x2="70" y2="24" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+      <path d="M410 330l10 0M70 24l0-6" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+      <path class="curve" d="M70 322 C 180 318, 260 286, 310 210 S 380 70, 400 40" stroke="#FFC93C" stroke-width="7" stroke-linecap="round"/>
+      <circle class="dot" cx="400" cy="40" r="12" fill="#FFC93C"/>
+      <g class="tag">
+        <rect x="236" y="56" width="138" height="42" rx="21" fill="#FFFFFF"/>
+        <text x="305" y="83" text-anchor="middle" fill="#0F2140" font-family="Schibsted Grotesk, sans-serif" font-size="17" font-weight="700">It clicked!</text>
+      </g>
+      <text x="250" y="358" fill="rgba(255,255,255,.55)" font-family="Schibsted Grotesk, sans-serif" font-size="16" font-style="italic">practice →</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="grades">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What I teach</h2>
+        <p>High school math from Grade 9 up to Grade 11 Functions, following the Ontario curriculum your kid is doing in class.</p>
+      </div>
+      <div class="grades">
+        <div class="grade">
+          <div class="grade-num">9</div>
+          <h3>Grade 9 Math</h3>
+          <p class="grade-topics">Algebra, linear relations, geometry and measurement, and financial literacy.</p>
+        </div>
+        <div class="grade">
+          <div class="grade-num">10</div>
+          <h3>Grade 10 Math</h3>
+          <p class="grade-topics">Quadratics, factoring, analytic geometry and trigonometry.</p>
+        </div>
+        <div class="grade">
+          <div class="grade-num">11</div>
+          <h3>Grade 11 Functions</h3>
+          <p class="grade-topics">Functions, exponential functions, trig functions, sequences and series, and financial math.</p>
+        </div>
+      </div>
+      <ul class="help-list" aria-label="Kinds of help">
+        <li>Homework help</li>
+        <li>Catching up on missed topics</li>
+        <li>Test &amp; exam prep</li>
+        <li>Building confidence</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <div class="sec-head" style="margin-bottom:24px">
+          <h2>Hi, I'm Dhir.</h2>
+        </div>
+        <p>I'm a Sudbury student who loves math and has tutored at Kumon, helping kids build their skills one step at a time.</p>
+        <p>I've finished every math course up to Grade 11, so I know exactly what your kid is working on right now, and I explain it the way I wish it had been explained to me: simply, patiently, and with lots of practice.</p>
+      </div>
+      <ul class="why">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><strong>Kumon tutoring experience</strong><span>I've worked with lots of students at different levels, so I can meet your kid where they are.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><strong>Just took these courses</strong><span>I did the same Ontario courses recently, so I know the kinds of questions their tests ask.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div><strong>Easy to talk to</strong><span>Students can ask any question, even the ones they think are "dumb", without feeling embarrassed.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Simple prices</h2>
+        <p>No packages you have to sign up for. Pay per session by Interac e-Transfer.</p>
+      </div>
+      <div class="prices">
+        <div class="price price-online">
+          <div class="price-label">Online</div>
+          <div class="price-amt">$25<small>/hr</small></div>
+          <p>Video call from home with a shared whiteboard. Easy to fit around practice and homework.</p>
+        </div>
+        <div class="price price-person">
+          <div class="price-label">In person</div>
+          <div class="price-amt">$35<small>/hr</small></div>
+          <p>At your home or a local library in Greater Sudbury. We'll pick a time that works for both of us.</p>
+        </div>
+      </div>
+      <div class="free">
+        <div>
+          <strong>Your first 30 minutes are free.</strong>
+          <p>Try a session and see if it's a good fit. No commitment.</p>
+        </div>
+        <a class="btn btn-navy" href="#book">Claim free session
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Send a message</h3><p>Tell me your kid's grade, what they're stuck on, and what days work.</p></li>
+        <li><h3>Free first 30 minutes</h3><p>We meet online or in person, I see where they're at, and you decide if it's a fit.</p></li>
+        <li><h3>Regular sessions</h3><p>Weekly or before tests, whatever helps most. Pay per session.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Book a session</h2>
+        <p>Send a quick message and I'll reply as soon as I can, usually the same day.</p>
+      </div>
+      <div class="book-grid">
+        <div>
+          <div class="direct">
+            <a id="email-link" href="#">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span><small>Email</small><b id="email-text">dhirhpatel@gmail.com</b></span>
+            </a>
+            <a id="text-link" href="#">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+              <span><small>Text</small><b class="phone-text">(705) 507-5569</b></span>
+            </a>
+            <a id="call-link" href="#">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span><small>Call</small><b class="phone-text">(705) 507-5569</b></span>
+            </a>
+          </div>
+          <p class="direct-note">Or fill in the form and I'll get back to you.</p>
+        </div>
+
+        <form class="light" id="book-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <span class="err" id="e-name">Please add your name.</span>
+          </div>
+          <div class="field">
+            <label for="f-contact">Email or phone</label>
+            <input id="f-contact" name="contact" autocomplete="email" required>
+            <span class="err" id="e-contact">Please add an email or phone number so I can reply.</span>
+          </div>
+          <div class="field">
+            <label for="f-grade">Student's grade</label>
+            <select id="f-grade" name="grade">
+              <option>Grade 9</option>
+              <option>Grade 10</option>
+              <option>Grade 11</option>
+              <option>Other / not sure</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Session type</legend>
+            <div class="seg">
+              <label><input type="radio" name="type" value="Online ($25/hr)" checked><span>Online <small>$25/hr</small></span></label>
+              <label><input type="radio" name="type" value="In person ($35/hr)"><span>In person <small>$35/hr</small></span></label>
+            </div>
+          </fieldset>
+          <div class="field full">
+            <label for="f-msg">What do they need help with? <span class="hint">(optional)</span></label>
+            <textarea id="f-msg" name="message" placeholder="e.g. Quadratics test next week, free Tuesdays after 5"></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-navy" type="submit" id="f-submit">Send request
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <p class="status" id="f-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary>How do online sessions work?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>We meet on Google Meet. I use a shared online whiteboard so your kid can see every step, and they can show me their work on camera too. All they need is a laptop or tablet.</p>
+        </details>
+        <details>
+          <summary>Where do in-person sessions happen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>At your home or a public library in Greater Sudbury. In-person sessions are $35/hr to cover travel, and we'll find a time that works for both of us.</p>
+        </details>
+        <details>
+          <summary>How do I pay?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Interac e-Transfer after each session. The first 30 minutes are free.</p>
+        </details>
+        <details>
+          <summary>What if we need to cancel?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>No problem. Just let me know at least 24 hours before and we'll reschedule.</p>
+        </details>
+        <details>
+          <summary>Can you help with younger grades?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>My focus is Grades 9 to 11, but send me a message and tell me what your kid needs. I'm happy to chat about it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><b class="wm">Math<span>Click</span></b> Tutoring</span>
+    <span>Math tutoring in Greater Sudbury, Ontario · Grades 9–11</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-yellow" href="#book">Book a free 30 minutes</a></div>
+
+<script>
+(function(){
+  var C = window.MATHCLICK || {};
+  var digits = (C.phone || "").replace(/[^\d+]/g, "");
+
+  // Contact links
+  var emailLink = document.getElementById("email-link");
+  if (C.email) {
+    emailLink.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Math tutoring");
+    document.getElementById("email-text").textContent = C.email;
+  } else { emailLink.hidden = true; }
+  var textLink = document.getElementById("text-link"), callLink = document.getElementById("call-link");
+  if (digits) {
+    textLink.href = "sms:" + digits;
+    callLink.href = "tel:" + digits;
+    document.querySelectorAll(".phone-text").forEach(function(el){ el.textContent = C.phone; });
+  } else { textLink.hidden = true; callLink.hidden = true; }
+
+  // Form
+  var form = document.getElementById("book-form");
+  var status = document.getElementById("f-status");
+  var btn = document.getElementById("f-submit");
+  function check(id){
+    var input = document.getElementById("f-" + id), err = document.getElementById("e-" + id);
+    var ok = input.value.trim().length > 0;
+    input.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (ok) { input.removeAttribute("aria-describedby"); } else { input.setAttribute("aria-describedby", "e-" + id); }
+    err.classList.toggle("show", !ok);
+    return ok;
+  }
+  ["name","contact"].forEach(function(id){
+    document.getElementById("f-" + id).addEventListener("blur", function(){ if (this.value) check(id); });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    status.className = "status"; status.textContent = "";
+    var okName = check("name"), okContact = check("contact");
+    if (!okName || !okContact) {
+      document.getElementById(okName ? "f-contact" : "f-name").focus();
+      return;
+    }
+    var d = new FormData(form);
+    var body = "Name: " + d.get("name") + "\nContact: " + d.get("contact") + "\nGrade: " + d.get("grade") +
+               "\nSession: " + d.get("type") + "\n\n" + (d.get("message") || "");
+
+    if (C.formEndpoint) {
+      btn.disabled = true; status.textContent = "Sending…";
+      fetch(C.formEndpoint, { method: "POST", headers: { "Accept": "application/json" }, body: d })
+        .then(function(r){
+          if (!r.ok) throw new Error();
+          form.reset();
+          status.className = "status ok";
+          status.textContent = "Sent! I'll get back to you soon.";
+        })
+        .catch(function(){
+          status.className = "status bad";
+          status.textContent = "That didn't send. Please try again, or use the email or text option.";
+        })
+        .finally(function(){ btn.disabled = false; });
+    } else if (C.email) {
+      window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Math tutoring request: " + d.get("grade")) +
+        "&body=" + encodeURIComponent(body);
+      status.className = "status ok";
+      status.textContent = "Your email app should open with your message ready. Just hit send.";
+    } else {
+      status.className = "status bad";
+      status.textContent = "Booking isn't set up yet. Please try again later.";
+    }
+  });
+
+  // Mobile sticky button: show after the hero, hide over the booking section
+  var sticky = document.getElementById("sticky");
+  var hero = document.querySelector(".top"), book = document.getElementById("book");
+  if ("IntersectionObserver" in window) {
+    var heroVisible = true, bookVisible = false;
+    function update(){ sticky.classList.toggle("on", !heroVisible && !bookVisible); }
+    new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function(es){ bookVisible = es[0].isIntersecting; update(); }).observe(book);
+  }
+})();
+</script>
+</body>
+</html>
